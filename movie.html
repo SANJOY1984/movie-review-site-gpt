@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Movie Details</title>
+<style>
+body{
+    background-color:#cfefff;
+    font-family:Arial;
+    padding:20px;
+}
+img{ width:250px; margin:10px;}
+</style>
+</head>
+
+<body>
+
+<h1 id="title"></h1>
+<img id="poster">
+<p id="director"></p>
+<p id="genre"></p>
+<p id="cast"></p>
+<p id="ott"></p>
+
+<h3>Key Cast Images</h3>
+<img id="cast1">
+<img id="cast2">
+
+<script>
+
+const movies={
+shawshank:{
+title:"The Shawshank Redemption",
+poster:"https://upload.wikimedia.org/wikipedia/en/8/81/ShawshankRedemptionMoviePoster.jpg",
+director:"Director: Frank Darabont",
+genre:"Genre: Drama",
+cast:"Key Cast: Tim Robbins, Morgan Freeman",
+cast1:"https://upload.wikimedia.org/wikipedia/commons/9/9e/TimRobbins.jpg",
+cast2:"https://upload.wikimedia.org/wikipedia/commons/e/e4/Morgan_Freeman.jpg",
+ott:"Watch on: https://www.netflix.com/title/70005379"
+},
+seven:{
+title:"Seven Samurai",
+poster:"https://upload.wikimedia.org/wikipedia/en/8/8f/Seven_Samurai_movie_poster.jpg",
+director:"Director: Akira Kurosawa",
+genre:"Genre: Action, Drama",
+cast:"Key Cast: Toshiro Mifune, Takashi Shimura",
+cast1:"https://upload.wikimedia.org/wikipedia/commons/7/7e/Toshiro_Mifune_photo.jpg",
+cast2:"https://upload.wikimedia.org/wikipedia/commons/5/5c/Takashi_Shimura.jpg",
+ott:"Watch on: https://www.criterionchannel.com/"
+},
+interstellar:{
+title:"Interstellar",
+poster:"https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg",
+director:"Director: Christopher Nolan",
+genre:"Genre: Adventure, Sci-Fi",
+cast:"Key Cast: Matthew McConaughey, Anne Hathaway",
+cast1:"https://upload.wikimedia.org/wikipedia/commons/e/ef/Matthew_McConaughey.jpg",
+cast2:"https://upload.wikimedia.org/wikipedia/commons/3/3d/Anne_Hathaway.jpg",
+ott:"Watch on: https://www.primevideo.com/"
+},
+citylights:{
+title:"City Lights",
+poster:"https://upload.wikimedia.org/wikipedia/commons/3/3e/City_Lights_poster.jpg",
+director:"Director: Charlie Chaplin",
+genre:"Comedy, Drama, Romance",
+cast:"Charles Chaplin, Virginia Cherrill",
+cast1:"https://upload.wikimedia.org/wikipedia/commons/1/14/Charlie_Chaplin.jpg",
+cast2:"https://upload.wikimedia.org/wikipedia/commons/0/0c/Virginia_Cherrill.jpg",
+ott:"Watch on: https://www.amazon.com/"
+},
+psycho:{
+title:"Psycho",
+poster:"https://upload.wikimedia.org/wikipedia/en/b/b9/Psycho_%281960%29.jpg",
+director:"Director: Alfred Hitchcock",
+genre:"Horror, Thriller",
+cast:"Anthony Perkins, Janet Leigh",
+cast1:"https://upload.wikimedia.org/wikipedia/commons/5/5c/Anthony_Perkins.jpg",
+cast2:"https://upload.wikimedia.org/wikipedia/commons/2/2d/Janet_Leigh.jpg",
+ott:"Watch on: https://www.netflix.com/"
+},
+lionking:{
+title:"The Lion King",
+poster:"https://upload.wikimedia.org/wikipedia/en/3/3d/The_Lion_King_poster.jpg",
+director:"Roger Allers, Rob Minkoff",
+genre:"Animation, Adventure",
+cast:"Matthew Broderick, Jeremy Irons",
+cast1:"https://upload.wikimedia.org/wikipedia/commons/6/67/Matthew_Broderick.jpg",
+cast2:"https://upload.wikimedia.org/wikipedia/commons/f/f6/Jeremy_Irons.jpg",
+ott:"Watch on: https://www.disneyplus.com/"
+},
+gladiator:{
+title:"Gladiator",
+poster:"https://upload.wikimedia.org/wikipedia/en/8/8d/Gladiator_ver1.jpg",
+director:"Director: Ridley Scott",
+genre:"Action, Drama",
+cast:"Russell Crowe, Joaquin Phoenix",
+cast1:"https://upload.wikimedia.org/wikipedia/commons/5/57/Russell_Crowe.jpg",
+cast2:"https://upload.wikimedia.org/wikipedia/commons/3/34/Joaquin_Phoenix.jpg",
+ott:"Watch on: https://www.netflix.com/"
+},
+spirited:{
+title:"Spirited Away",
+poster:"https://upload.wikimedia.org/wikipedia/en/3/30/Spirited_Away_poster.JPG",
+director:"Director: Hayao Miyazaki",
+genre:"Animation, Family",
+cast:"Daveigh Chase",
+cast1:"https://upload.wikimedia.org/wikipedia/commons/0/09/Daveigh_Chase.jpg",
+cast2:"https://upload.wikimedia.org/wikipedia/commons/4/4f/Hayao_Miyazaki.jpg",
+ott:"Watch on: https://www.netflix.com/"
+},
+fireflies:{
+title:"Grave of the Fireflies",
+poster:"https://upload.wikimedia.org/wikipedia/en/9/97/Grave_of_the_Fireflies_Japanese_poster.jpg",
+director:"Director: Isao Takahata",
+genre:"Animation, War",
+cast:"Tsutomu Tatsumi",
+cast1:"https://upload.wikimedia.org/wikipedia/commons/6/6d/Isao_Takahata.jpg",
+cast2:"https://upload.wikimedia.org/wikipedia/commons/6/65/Studio_Ghibli_logo.svg",
+ott:"Watch on: https://www.netflix.com/"
+},
+parasite:{
+title:"Parasite",
+poster:"https://upload.wikimedia.org/wikipedia/en/5/53/Parasite_%282019_film%29.png",
+director:"Director: Bong Joon Ho",
+genre:"Drama, Thriller",
+cast:"Song Kang-ho, Lee Sun-kyun",
+cast1:"https://upload.wikimedia.org/wikipedia/commons/2/2a/Song_Kang-ho.jpg",
+cast2:"https://upload.wikimedia.org/wikipedia/commons/1/12/Lee_Sun-kyun.jpg",
+ott:"Watch on: https://www.primevideo.com/"
+}
+}
+
+const params=new URLSearchParams(window.location.search);
+const m=params.get("movie");
+const data=movies[m];
+
+document.getElementById("title").innerText=data.title;
+document.getElementById("poster").src=data.poster;
+document.getElementById("director").innerText=data.director;
+document.getElementById("genre").innerText=data.genre;
+document.getElementById("cast").innerText=data.cast;
+document.getElementById("ott").innerHTML="<a href='"+data.ott.split(' ')[2]+"'>"+data.ott+"</a>";
+document.getElementById("cast1").src=data.cast1;
+document.getElementById("cast2").src=data.cast2;
+
+</script>
+</body>
+</html>
